@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple To-Do List</title>
+    <style>
+        body { font-family: Arial; max-width: 700px; margin: 40px auto; }
+        a { margin-right: 10px; }
+        .completed { color: gray; text-decoration: line-through; }
+    </style>
+</head>
+<body>
+    <h1>My To-Do List</h1>
+    <a href="{% url 'add_task' %}">+ Add Task</a>
+    <hr>
+    {% for task in tasks %}
+        <p>
+            {% if task.completed %}
+                <span class="completed">{{ task.title }}</span>
+            {% else %}
+                {{ task.title }}
+                <a href="{% url 'complete_task' task.id %}">Complete</a>
+            {% endif %}
+            <a href="{% url 'delete_task' task.id %}">Delete</a>
+        </p>
+    {% empty %}
+        <p>No tasks available.</p>
+    {% endfor %}
+</body>
+</html>

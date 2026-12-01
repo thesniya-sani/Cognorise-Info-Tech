@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+</head>
+<body>
+    <h2>Weather Dashboard</h2>
+
+    <form method="POST">
+         {% csrf_token %}
+    
+        <input type="text" id="city" name="city" placeholder="Enter your city name">
+        <button onclick="getweather()">Search</button>
+    </form>
+{% if weather %}
+        <div id="Weather">
+            <h2>{{ weather.location.name }}</h2>
+            <h1>{{ weather.current.temp_c }}°C</h1>
+        </div>
+    {% elif error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+</body>
+</html>
